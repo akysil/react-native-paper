@@ -14,6 +14,11 @@ export type ContentProps = {
   label?: string;
   contentColor: ColorValue;
   height: number;
+  /**
+   * Makes `height` the row's minimum, so a label scaled up by the system text
+   * size makes the row taller instead of being clipped.
+   */
+  growWithLabel?: boolean;
   iconSize: number;
   leading: number;
   trailing: number;
@@ -40,6 +45,7 @@ const Content = ({
   label,
   contentColor,
   height,
+  growWithLabel,
   iconSize,
   leading,
   trailing,
@@ -62,7 +68,11 @@ const Content = ({
           // is padding-driven and the icon must stay at `paddingStart` so it
           // remains centered inside the 56 dp clip when the FAB collapses.
           hasLabel
-            ? { height, paddingStart: leading, paddingEnd: trailing }
+            ? {
+                ...(growWithLabel ? { minHeight: height } : { height }),
+                paddingStart: leading,
+                paddingEnd: trailing,
+              }
             : [styles.rowIconOnly, { height, width: height }],
         ]}
       >

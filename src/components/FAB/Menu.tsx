@@ -372,13 +372,13 @@ const MenuItem = ({
         backgroundColor={colors.container}
         borderRadius={borderRadius}
         elevation={MenuTokens.listItem.elevation[interaction]}
-        style={{ height }}
+        style={{ minHeight: height }}
         theme={theme}
       >
         <View
           style={[
             styles.menuItem,
-            { height, borderRadius },
+            { minHeight: height, borderRadius },
             ...focusRing.style,
           ]}
           {...focusRing.dataSetProps}
@@ -428,6 +428,7 @@ const MenuItem = ({
               label={label}
               contentColor={colors.content}
               height={height}
+              growWithLabel
               iconSize={iconSize}
               leading={leading}
               trailing={trailing}

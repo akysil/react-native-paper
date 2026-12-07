@@ -425,6 +425,38 @@ it('renders item labels with the title medium typescale', async () => {
   expect(screen.getByText('Send email')).toHaveStyle({ fontSize: 16 });
 });
 
+// The label scales with the system text size, and at the largest iOS sizes
+// its line is taller than 56dp. A fixed height of any value anywhere above it
+// clips it, so the label's layout path may only set minimum heights.
+it('puts no fixed height above an item label, only the 56dp minimum', async () => {
+  await render(
+    <FAB.Menu
+      expanded
+      onDismiss={jest.fn()}
+      trigger={{ icon: 'plus' }}
+      items={makeItems()}
+    />
+  );
+
+  const ancestors = [];
+  for (
+    let node = screen.getByText('Send email').parent;
+    node;
+    node = node.parent
+  ) {
+    ancestors.push(node);
+  }
+
+  for (const node of ancestors) {
+    expect(node).toHaveStyle({ height: undefined, maxHeight: undefined });
+  }
+
+  // The icon and label row, right inside the pressable item, keeps the 56dp
+  // height as its minimum.
+  const row = ancestors[ancestors.indexOf(screen.getByTestId('item-0')) - 1];
+  expect(row).toHaveStyle({ minHeight: 56 });
+});
+
 it('hides collapsed items from assistive technology and exposes expanded ones', async () => {
   const { rerender } = await render(
     <FAB.Menu
